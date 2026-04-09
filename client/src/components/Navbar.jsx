@@ -1,0 +1,31 @@
+import { useAuth } from '../context/AuthContext';
+import { HiMenuAlt2 } from 'react-icons/hi';
+
+export default function Navbar({ title, onMenuToggle }) {
+  const { user } = useAuth();
+
+  const initials = user?.name
+    ? user.name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2)
+    : '??';
+
+  return (
+    <header className="navbar">
+      <div className="navbar__left">
+        <button
+          className="navbar__menu-btn"
+          onClick={onMenuToggle}
+          aria-label="Toggle menu"
+        >
+          <HiMenuAlt2 />
+        </button>
+        <h1 className="navbar__title">{title}</h1>
+      </div>
+      <div className="navbar__actions">
+        <div className="navbar__user">
+          <div className="navbar__avatar">{initials}</div>
+          <span className="navbar__user-name">{user?.name || 'User'}</span>
+        </div>
+      </div>
+    </header>
+  );
+}
