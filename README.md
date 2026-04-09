@@ -400,7 +400,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 **Rohit Kumar**
 
-- GitHub: [@rohitkumars45124](https://github.com/rohitkumars45124)
+- GitHub: [@rohitraj5893](https://github.com/rohitraj5893)
 
 ---
 
