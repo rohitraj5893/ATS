@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { authAPI } from '../api/axios';
 import { RiAiGenerate2 } from 'react-icons/ri';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineUser } from 'react-icons/hi';
 import toast from 'react-hot-toast';
@@ -10,7 +10,6 @@ export default function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const { register } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -19,9 +18,9 @@ export default function Register() {
     if (password.length < 6) return toast.error('Password must be at least 6 characters.');
     setLoading(true);
     try {
-      await register(name, email, password);
-      toast.success('Account created! Welcome aboard 🚀');
-      navigate('/dashboard');
+      await authAPI.register({ name, email, password });
+      toast.success('Account created successfully! Please login to continue 🚀');
+      navigate('/login');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Registration failed.');
     } finally {
