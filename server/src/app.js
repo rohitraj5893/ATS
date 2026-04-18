@@ -20,16 +20,24 @@ const app = express();
 // Security
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-// CORS — supports multiple origins (comma-separated in CLIENT_URL)
-const allowedOrigins = env.CLIENT_URL.split(',').map(url => url.trim());
+// CORS — allow Vercel deployment + localhost dev
+const allowedOrigins = [
+  'https://ats-resume-analyzer-91d8.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:3000',
+  ...(env.CLIENT_URL ? env.CLIENT_URL.split(',').map(u => u.trim()) : []),
+];
+
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (mobile apps, curl, etc.)
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(null, false);
-    }
+    // Allow requests with no origin (curl, Postman, mobile apps)
+    if (!origin) return callback(null, true);
+    // Allow if in whitelist
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    // Allow any vercel.app subdomain (for preview deployments)
+    if (origin.endsWith('.vercel.app')) return callback(null, true);
+    // Block everything else
+    return callback(new Error(`CORS: origin ${origin} not allowed`), false);
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
