@@ -1,6 +1,101 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 /* ═══════════════════════════════════════════════════════════════
+   LIGHT MODE OVERRIDES  (data-theme="light" on <html>)
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg-primary:      #f5f5f5;
+  --bg-secondary:    #ffffff;
+  --bg-card:         #ffffff;
+  --bg-card-hover:   #f9f9f9;
+  --bg-glass:        rgba(0, 0, 0, 0.03);
+  --bg-input:        #ffffff;
+
+  --border-subtle:   rgba(0, 0, 0, 0.07);
+  --border-default:  rgba(0, 0, 0, 0.12);
+  --border-hover:    rgba(255, 45, 120, 0.4);
+  --border-focus:    rgba(0, 212, 255, 0.5);
+
+  --text-primary:    #111111;
+  --text-secondary:  rgba(0, 0, 0, 0.6);
+  --text-muted:      rgba(0, 0, 0, 0.38);
+  --text-accent:     var(--cyan-dark);
+
+  --shadow-sm:       0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md:       0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg:       0 8px 40px rgba(0, 0, 0, 0.12);
+  --shadow-glow:     0 0 20px rgba(255, 45, 120, 0.1);
+  --shadow-glow-lg:  0 0 40px rgba(0, 212, 255, 0.15);
+}
+
+[data-theme="light"] .app-layout__sidebar {
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="light"] .navbar {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="light"] .card {
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .landing__nav {
+  background: rgba(245, 245, 245, 0.92);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="light"] .landing__mobile-menu {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .btn--primary {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+}
+
+[data-theme="light"] .btn--secondary {
+  border-color: rgba(0,0,0,0.15);
+}
+
+[data-theme="light"] .upload-zone {
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="light"] .analysis-list__item {
+  background: rgba(0,0,0,0.025);
+}
+
+[data-theme="light"] .progress-bar {
+  background: rgba(0,0,0,0.07);
+}
+
+[data-theme="light"] .score-gauge__bg {
+  stroke: rgba(0,0,0,0.08);
+}
+
+[data-theme="light"] .landing__hero::before {
+  background: radial-gradient(ellipse, rgba(255, 45, 120, 0.05) 0%, transparent 60%);
+}
+
+[data-theme="light"] .auth-page::before {
+  background: radial-gradient(circle, rgba(255, 45, 120, 0.04) 0%, transparent 70%);
+}
+
+[data-theme="light"] .auth-page::after {
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.04) 0%, transparent 70%);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
    DESIGN TOKENS — NICKEL BRONX THEME
    ═══════════════════════════════════════════════════════════════ */
 :root {
@@ -1747,3 +1842,82 @@ ul, ol { list-style: none; }
 
   .navbar__menu-btn { min-height: 44px; min-width: 44px; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME TOGGLE BUTTON
+   ═══════════════════════════════════════════════════════════════ */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+
+.theme-toggle__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 52px;
+  height: 28px;
+  border-radius: 0;
+  background: var(--gradient-brand);
+  transition: background var(--transition-base);
+  border: 1px solid transparent;
+}
+
+[data-theme="light"] .theme-toggle__track {
+  background: rgba(0,0,0,0.1);
+  border-color: rgba(0,0,0,0.1);
+}
+
+.theme-toggle__thumb {
+  position: absolute;
+  left: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: #000;
+  border-radius: 0;
+  font-size: 0.8rem;
+  color: var(--cyan);
+  transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base);
+  transform: translateX(0);
+}
+
+[data-theme="light"] .theme-toggle__thumb {
+  transform: translateX(24px);
+  background: #fff;
+  color: var(--pink);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.theme-toggle:hover .theme-toggle__track {
+  box-shadow: 0 0 12px var(--pink-glow);
+}
+
+[data-theme="light"] .theme-toggle:hover .theme-toggle__track {
+  box-shadow: 0 0 10px rgba(0,212,255,0.2);
+}
+
+@media (max-width: 480px) {
+  .theme-toggle__track {
+    width: 44px;
+    height: 24px;
+  }
+
+  .theme-toggle__thumb {
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+  }
+
+  [data-theme="light"] .theme-toggle__thumb {
+    transform: translateX(20px);
+  }
+}
+
